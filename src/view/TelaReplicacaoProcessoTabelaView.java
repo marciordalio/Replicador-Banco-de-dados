@@ -1,10 +1,13 @@
 package view;
 
+import database.model.TB_REPLICACAO_PROCESSO;
+
 import javax.swing.*;
 
 public class TelaReplicacaoProcessoTabelaView extends JFrame {
 
     private JTextField txfId;
+    private JComboBox<TB_REPLICACAO_PROCESSO> cbProcesso;
     private JTextField txTAbelaOrigem;
     private JTextField txTabelaDestino;
     private JTextField txOrdem;
@@ -20,7 +23,7 @@ public class TelaReplicacaoProcessoTabelaView extends JFrame {
     public TelaReplicacaoProcessoTabelaView() {
 
         setTitle("Cadastro de Tabela Processo");
-        setSize(640, 370);
+        setSize(640, 420);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -36,10 +39,10 @@ public class TelaReplicacaoProcessoTabelaView extends JFrame {
         btnBuscar = new JButton("BUSCAR");
         btnExcluir = new JButton("EXCLUIR");
 
-        btnBuscar.setBounds(10,290,145,30);
-        btnAdicionar.setBounds(165,290,145,30);
-        btnSalvar.setBounds(320,290,145,30);
-        btnExcluir.setBounds(475,290,145,30);
+        btnBuscar.setBounds(10,340,145,30);
+        btnAdicionar.setBounds(165,340,145,30);
+        btnSalvar.setBounds(320,340,145,30);
+        btnExcluir.setBounds(475,340,145,30);
 
         penel.add(btnSalvar);
         penel.add(btnAdicionar);
@@ -54,40 +57,48 @@ public class TelaReplicacaoProcessoTabelaView extends JFrame {
         penel.add(lblId);
         penel.add(txfId);
 
+        JLabel lblCbProcesso = new JLabel("PROCESSO");
+        lblCbProcesso.setBounds(10,60,120,25);
+        cbProcesso = new JComboBox<>();
+        cbProcesso.setEditable(true);
+        cbProcesso.setBounds(140,60,460,25);
+        penel.add(lblCbProcesso);
+        penel.add(cbProcesso);
+
         JLabel lblTabelaOrigem = new JLabel("TABELA_ORIGEM");
-        lblTabelaOrigem.setBounds(10,60,120,25);
+        lblTabelaOrigem.setBounds(10,100,120,25);
         txTAbelaOrigem = new JTextField();
         txTAbelaOrigem.setEditable(true);
-        txTAbelaOrigem.setBounds(140,60,460,25);
+        txTAbelaOrigem.setBounds(140,100,460,25);
         penel.add(lblTabelaOrigem);
         penel.add(txTAbelaOrigem);
 
         JLabel lblDescricao = new JLabel("TABELA_DESTINO");
-        lblDescricao.setBounds(10,100,120,25);
+        lblDescricao.setBounds(10,140,120,25);
         txTabelaDestino = new JTextField();
         txTabelaDestino.setEditable(true);
-        txTabelaDestino.setBounds(140,100,460,25);
+        txTabelaDestino.setBounds(140,140,460,25);
         penel.add(lblDescricao);
         penel.add(txTabelaDestino);
 
         JLabel lblOrdem = new JLabel("ORDEM");
-        lblOrdem.setBounds(10,140,120,25);
+        lblOrdem.setBounds(10,180,120,25);
         txOrdem = new JTextField();
         txOrdem.setEditable(true);
-        txOrdem.setBounds(140,140,460,25);
+        txOrdem.setBounds(140,180,460,25);
         penel.add(lblOrdem);
         penel.add(txOrdem);
 
         JLabel lblWhere = new JLabel("DS_WHERE");
-        lblWhere.setBounds(10,180,120,25);
+        lblWhere.setBounds(10,220,120,25);
         txWhere = new JTextArea();
         txWhere.setEditable(true);
-        txWhere.setBounds(140,180,460,60);
+        txWhere.setBounds(140,220,460,60);
         penel.add(lblWhere);
         penel.add(txWhere);
 
         habilitado = new JCheckBox("HABILITADO");
-        habilitado.setBounds(140,250,160,25);
+        habilitado.setBounds(140,290,160,25);
         penel.add(habilitado);
 
 

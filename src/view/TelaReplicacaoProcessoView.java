@@ -1,9 +1,12 @@
 package view;
 
+import database.model.TB_REPLICACAO_PROCESSO;
+
 import javax.swing.*;
 
 public class TelaReplicacaoProcessoView extends JFrame{
     private JTextField txfId;
+    private JComboBox<TB_REPLICACAO_PROCESSO> cbProcesso;
     private JTextField txProcesso;
     private JTextField txfDescricao;
     private JCheckBox chkHabilitado;
@@ -12,7 +15,6 @@ public class TelaReplicacaoProcessoView extends JFrame{
     private JButton btnAdicionar;
     private JButton btnBuscar;
     private JButton btnExcluir;
-
 
     public TelaReplicacaoProcessoView() {
         setTitle("Cadastro de Processo");
@@ -49,6 +51,14 @@ public class TelaReplicacaoProcessoView extends JFrame{
         txfId.setBounds(100,20,490,25);
         penel.add(lblId);
         penel.add(txfId);
+
+        JLabel lblCbProcesso = new JLabel("PROCESSO");
+        lblCbProcesso.setBounds(10,20,120,25);
+        cbProcesso = new JComboBox<>();
+        cbProcesso.setEditable(true);
+        cbProcesso.setBounds(140,20,460,25);
+        penel.add(lblCbProcesso);
+        penel.add(cbProcesso);
 
         JLabel lblProcesso = new JLabel("PROCESSO");
         lblProcesso.setBounds(10,60,90,25);
