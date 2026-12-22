@@ -89,7 +89,7 @@ public class ReplicacaoProcesoDAO {
 
     public TB_REPLICACAO_PROCESSO map(ResultSet rs) throws SQLException {
         TB_REPLICACAO_PROCESSO tb = new TB_REPLICACAO_PROCESSO();
-        tb.setId(rs.getLong("ID"));
+        tb.setId(rs.getInt("ID"));
         tb.setProcesso(rs.getString("PROCESSO"));
         tb.setDescricao(rs.getString("DESCRICAO"));
         tb.setHabilitado(rs.getBoolean("HABILITADO"));

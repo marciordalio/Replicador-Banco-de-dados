@@ -1,10 +1,25 @@
 package view;
 
+import database.dao.ReplicacaoDirecaoDAO;
+import database.dao.ReplicacaoProcesoDAO;
+import database.model.TB_REPLICACAO_DIRECAO;
 import database.model.TB_REPLICACAO_PROCESSO;
 
 import javax.swing.*;
+import java.awt.*;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TelaReplicacaoDirecaoView extends JFrame {
+
+    private enum ModoTela {NENHUM, INSERT, UPDATE}
+    private TelaReplicacaoDirecaoView.ModoTela modoTela = TelaReplicacaoDirecaoView.ModoTela.NENHUM;
+
+    private Connection connection;
+    private ReplicacaoDirecaoDAO replicacaoDirecaoDAO;
+    private ReplicacaoProcesoDAO replicacaoProcesoDAO;
 
     private JTextField txfId;
     private JComboBox<TB_REPLICACAO_PROCESSO> cbProcesso;
@@ -23,7 +38,12 @@ public class TelaReplicacaoDirecaoView extends JFrame {
     private JButton btnExcluir;
 
 
-    public TelaReplicacaoDirecaoView() {
+    public TelaReplicacaoDirecaoView(Connection conn) throws SQLException {
+
+        this.connection = conn;
+        this.replicacaoDirecaoDAO = new ReplicacaoDirecaoDAO(conn);
+        this.replicacaoProcesoDAO = new ReplicacaoProcesoDAO(conn);
+
 
         setTitle("Cadastro de Direcao");
         setSize(640, 470);
@@ -118,12 +138,232 @@ public class TelaReplicacaoDirecaoView extends JFrame {
         habilitado.setBounds(160,345,160,25);
         penel.add(habilitado);
 
+        cbProcesso.removeAll();
+        List<TB_REPLICACAO_PROCESSO> tbReplicacaoDirecaoList = replicacaoProcesoDAO .selectAll();
+        for (TB_REPLICACAO_PROCESSO tb : tbReplicacaoDirecaoList){
+            cbProcesso.addItem(tb);
+        }
+
+
+        txfId.setText("");
+        txDirecao_origem.setText("");
+        txDirecaoDestino.setText("");
+        txUsuarioOrigem.setText("");
+        txUsuarioDestino.setText("");
+        txSenhaOriem.setText("");
+        txSenhaDestino.setText("");
+
+        txfId.setEnabled(false);
+        txDirecao_origem.setEnabled(false);
+        txDirecaoDestino.setEnabled(false);
+        txUsuarioOrigem.setEnabled(false);
+        txUsuarioDestino.setEnabled(false);
+        txSenhaOriem.setEnabled(false);
+        txSenhaDestino.setEnabled(false);
+        habilitado.setEnabled(false);
+        btnSalvar.setEnabled(false);
+        btnExcluir.setEnabled(false);
+
+        btnBuscar.addActionListener(e -> {
+
+            try {
+                ConsultaDirecaoDialog dialog = new ConsultaDirecaoDialog(this, replicacaoDirecaoDAO);
+                dialog.setVisible(true);
+
+                TB_REPLICACAO_DIRECAO selecionado = dialog.getSelecionado();
+                if (selecionado == null) return;
+
+                txfId.setText(String.valueOf(selecionado.getId()));
+                txDirecao_origem.setText(selecionado.getDirecao_origem());
+                txDirecaoDestino.setText(selecionado.getDirecao_destino());
+                txUsuarioOrigem.setText(selecionado.getUsuario_origem());
+                txUsuarioDestino.setText(selecionado.getUsuario_destino());
+                txSenhaOriem.setText(selecionado.getSenha_origem());
+                txSenhaDestino.setText(selecionado.getSenha_destino());
+                habilitado.setSelected(selecionado.isHabilitado());
+
+                long id = selecionado.getProcessoId();
+                for (int i = 0; i < cbProcesso.getItemCount(); i++){
+                    TB_REPLICACAO_PROCESSO item = cbProcesso.getItemAt(i);
+                    if (item.getId() == id){
+                        cbProcesso.setSelectedIndex(i);
+                    }
+                }
+
+                modoTela = ModoTela.UPDATE;
+
+                txfId.setEnabled(true);
+                txDirecao_origem.setEnabled(true);
+                txDirecaoDestino.setEnabled(true);
+                txUsuarioOrigem.setEnabled(true);
+                txUsuarioDestino.setEnabled(true);
+                txSenhaOriem.setEnabled(true);
+                txSenhaDestino.setEnabled(true);
+                habilitado.setEnabled(true);
+                btnSalvar.setEnabled(true);
+                btnExcluir.setEnabled(true);
+
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Erro ao consultar registro: " + ex.getMessage());
+            }
+        });
+
+        btnAdicionar.addActionListener(actionEvent -> { //quando acionar limpa e habilita campos
+            modoTela =ModoTela.INSERT;
+            txfId.setText("");
+
+            if (cbProcesso.getItemCount() > 0) {
+                cbProcesso.setSelectedIndex(0);
+            }
+            habilitado.setSelected(true);
+
+            txDirecao_origem.setText("");
+            txUsuarioOrigem.setText("");
+            txSenhaOriem.setText("");
+
+            txUsuarioDestino.setText("");
+            txDirecaoDestino.setText("");
+            txSenhaDestino.setText("");
+
+            cbProcesso.setEnabled(true);
+            habilitado.setEnabled(true);
+
+
+            txfId.setEnabled(true);
+            txDirecao_origem.setEnabled(true);
+            txDirecaoDestino.setEnabled(true);
+            txUsuarioOrigem.setEnabled(true);
+            txUsuarioDestino.setEnabled(true);
+            txSenhaOriem.setEnabled(true);
+            txSenhaDestino.setEnabled(true);
+
+            btnExcluir.setEnabled(true);
+            btnSalvar.setEnabled(true);
+        });
+
+        btnSalvar.addActionListener(actionEvent -> {
+            try {
+
+                if (cbProcesso.getSelectedItem() == null){
+                    JOptionPane.showMessageDialog(this, "Informe o PROCESSO");
+                }
+
+                if (txDirecao_origem.getText().trim().isEmpty()){
+                    JOptionPane.showMessageDialog(this, "Informe a ORIGEM");
+                    return;
+                }
+
+                if (txDirecaoDestino.getText().trim().isEmpty()){
+                    JOptionPane.showMessageDialog(this, "Informe a DESTINO");
+                }
+
+                if (txUsuarioOrigem.getText().trim().isBlank()){
+                    JOptionPane.showMessageDialog(this, "Informe o USUARO ORIGEM");
+                }
+
+                if (txUsuarioDestino.getText().trim().isBlank()){
+                    JOptionPane.showMessageDialog(this, "Informe o USUARO DESTINO");
+                }
+
+                if (txSenhaOriem.getText().trim().isBlank()){
+                    JOptionPane.showMessageDialog(this, "Informe  a SENHA ORIGEM");
+                }
+
+                if (txSenhaDestino.getText().trim().isBlank()){
+                    JOptionPane.showMessageDialog(this, "Informe a SENHA DESTINO");
+                }
+
+                TB_REPLICACAO_PROCESSO psel = (TB_REPLICACAO_PROCESSO) cbProcesso.getSelectedItem();
+
+                TB_REPLICACAO_DIRECAO tb = new TB_REPLICACAO_DIRECAO();
+
+                tb.setProcessoId(Long.parseLong(psel.getProcesso()));
+                tb.setHabilitado(habilitado.isSelected());
+                tb.setDirecao_origem(txDirecao_origem.getText().trim());
+                tb.setDirecao_destino(txDirecaoDestino.getText().trim());
+                tb.setUsuario_origem(txUsuarioOrigem.getText().trim());
+                tb.setUsuario_destino(txUsuarioDestino.getText().trim());
+                tb.setSenha_destino(txSenhaDestino.getText().trim());
+                tb.setSenha_origem(txSenhaOriem.getText().trim());
+                tb.setDs_where(txWhere.getText());
+
+
+                if (modoTela == ModoTela.INSERT){
+                    replicacaoDirecaoDAO.insert(tb);
+                    JOptionPane.showMessageDialog(this, "Direcao Cadastrada");
+                } else if (modoTela == ModoTela.UPDATE){
+                    if (txfId == null){
+                        JOptionPane.showMessageDialog(this, "Infomre um ID");
+                        return;
+                    }
+                    replicacaoDirecaoDAO.update(tb);
+                    JOptionPane.showMessageDialog(this, "ID Atualizado com sucesso");
+                }else {
+                    JOptionPane.showMessageDialog(this, "Clique em ADICIONAR ou BUSCAR antes de salvar");
+                }
+
+                modoTela = ModoTela.NENHUM;
+                txfId.setEnabled(false);
+                txDirecao_origem.setEnabled(false);
+                txDirecaoDestino.setEnabled(false);
+                txUsuarioOrigem.setEnabled(false);
+                txUsuarioDestino.setEnabled(false);
+                txSenhaOriem.setEnabled(false);
+                txSenhaDestino.setEnabled(false);
+                habilitado.setEnabled(false);
+                btnSalvar.setEnabled(false);
+                btnExcluir.setEnabled(false);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Erro ao salvar: " + e.getMessage());
+            }
+        });
+
+        btnExcluir.addActionListener(actionEvent -> {
+
+            try {
+                if (txfId.getText().isEmpty()){
+                    JOptionPane.showMessageDialog(this, "ID não carregado para a exclusão");
+                    return;
+                }
+
+                int op = JOptionPane.showConfirmDialog(this, "Deseja realmente excluir o registro", "Ecluir", JOptionPane.YES_NO_OPTION);
+                if (op != JOptionPane.YES_OPTION) return;
+
+                int id = Integer.parseInt(txfId.getText());
+                replicacaoDirecaoDAO.delete(id);
+                JOptionPane.showMessageDialog(this, "Direção Excluido com sucesso");
+
+                txfId.setText("");
+                txDirecao_origem.setText("");
+                txDirecaoDestino.setText("");
+                txUsuarioOrigem.setText("");
+                txUsuarioDestino.setText("");
+                txSenhaOriem.setText("");
+                txSenhaDestino.setText("");
+
+                txfId.setEnabled(false);
+                txDirecao_origem.setEnabled(false);
+                txDirecaoDestino.setEnabled(false);
+                txUsuarioOrigem.setEnabled(false);
+                txUsuarioDestino.setEnabled(false);
+                txSenhaOriem.setEnabled(false);
+                txSenhaDestino.setEnabled(false);
+                habilitado.setEnabled(false);
+                btnSalvar.setEnabled(false);
+                btnExcluir.setEnabled(false);
+
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Erro ");
+            }
+
+        });
+
     }
 
-    public static void main (String[] args){
-        SwingUtilities.invokeLater(() -> new
-                TelaReplicacaoDirecaoView().setVisible(true));
-
-    }
 
 }

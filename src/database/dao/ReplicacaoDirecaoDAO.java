@@ -98,14 +98,15 @@ public class ReplicacaoDirecaoDAO {
     public TB_REPLICACAO_DIRECAO map(ResultSet rs) throws SQLException {
         TB_REPLICACAO_DIRECAO tb = new TB_REPLICACAO_DIRECAO();
         tb.setId(rs.getLong("ID"));
+        tb.setProcessoId(rs.getLong("PROCESSO_ID"));
         tb.setDirecao_origem(rs.getString("DIRECAO_ORIGEM"));
         tb.setDirecao_destino(rs.getString("DIRECAO_DESTINO"));
         tb.setUsuario_origem(rs.getString("USUARIO_ORIGEM"));
-        tb.setDirecao_origem(rs.getString("USUARIO_DESTINO"));
+        tb.setUsuario_destino(rs.getString("USUARIO_DESTINO"));
         tb.setSenha_origem(rs.getString("SENHA_ORIGEM"));
         tb.setSenha_destino(rs.getString("SENHA_DESTINO"));
         tb.setHabilitado(rs.getBoolean("HABILITADO"));
-        tb.setDs_where(pstSelectAll.getResultSet().getString("DS_WHERE"));
+        tb.setDs_where(rs.getString("DS_WHERE"));
         return tb;
     }
 }

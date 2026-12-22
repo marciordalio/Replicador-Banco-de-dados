@@ -1,9 +1,9 @@
 package database.model;
 
-
 public class TB_REPLICACAO_PROCESSO_TABELA {
 
     private long id;
+    private TB_REPLICACAO_PROCESSO processo;
     private String tabela_origem;
     private String tabela_destino;
     private Integer ordem;
@@ -11,7 +11,12 @@ public class TB_REPLICACAO_PROCESSO_TABELA {
     private String ds_where;
 
     public TB_REPLICACAO_PROCESSO_TABELA(long id, String tabela_origem, String tabela_destino, Integer ordem, boolean hablitado, String ds_where) {
+        this(id, null, tabela_origem, tabela_destino, ordem, hablitado, ds_where);
+    }
+
+    public TB_REPLICACAO_PROCESSO_TABELA(long id, TB_REPLICACAO_PROCESSO processo, String tabela_origem, String tabela_destino, Integer ordem, boolean hablitado, String ds_where) {
         this.id = id;
+        this.processo = processo;
         this.tabela_origem = tabela_origem;
         this.tabela_destino = tabela_destino;
         this.ordem = ordem;
@@ -28,6 +33,14 @@ public class TB_REPLICACAO_PROCESSO_TABELA {
 
     public void setId(long id) {
         this.id = id;
+    }
+
+    public TB_REPLICACAO_PROCESSO getProcesso() {
+        return processo;
+    }
+
+    public void setProcesso(TB_REPLICACAO_PROCESSO processo) {
+        this.processo = processo;
     }
 
     public String getTabela_origem() {

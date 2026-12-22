@@ -7,12 +7,14 @@ public class TB_REPLICACAO_PROCESSO {
     private String descricao;
     private boolean habilitado;
 
-    public TB_REPLICACAO_PROCESSO(Long id, String processo, String descricao, boolean habilitado) {
+    public TB_REPLICACAO_PROCESSO(long id, String processo, String descricao, boolean habilitado) {
         this.id = id;
         this.processo = processo;
         this.descricao = descricao;
         this.habilitado = habilitado;
     }
+
+
 
     public TB_REPLICACAO_PROCESSO() {
     }

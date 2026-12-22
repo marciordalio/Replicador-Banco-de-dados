@@ -2,6 +2,7 @@ package database.model;
 
 public class TB_REPLICACAO_DIRECAO {
     private Long id;
+    private Long processoId;
     private String direcao_origem;
     private String direcao_destino;
     private String usuario_origem;
@@ -99,6 +100,14 @@ public class TB_REPLICACAO_DIRECAO {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getProcessoId() {
+        return processoId;
+    }
+
+    public void setProcessoId(Long processoId) {
+        this.processoId = processoId;
     }
 
     @Override
