@@ -164,7 +164,7 @@ public class TelaReplicacaoProcessoView extends JFrame{
                 int op = JOptionPane.showConfirmDialog(this, "Deseja realmente excluir o registro", "Ecluir", JOptionPane.YES_OPTION);
                 if (op != JOptionPane.YES_OPTION) return;
 
-                int id = Integer.parseInt(txfId.getText());
+                long id = Long.parseLong(txfId.getText());
                 dao.delete(id);
                 JOptionPane.showMessageDialog(this, "Excluido com sucesso");
 

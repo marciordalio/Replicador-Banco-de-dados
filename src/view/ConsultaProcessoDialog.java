@@ -65,7 +65,7 @@ public class ConsultaProcessoDialog extends JDialog {
 
 
             TB_REPLICACAO_PROCESSO tb = new TB_REPLICACAO_PROCESSO();
-            tb.setId(Integer.parseInt(table.getValueAt(row,0).toString()));
+            tb.setId(Long.parseLong(table.getValueAt(row,0).toString()));
             tb.setProcesso((table.getValueAt(row,1).toString()));
             tb.setDescricao((table.getValueAt(row,2).toString()));
             tb.setHabilitado(Boolean.parseBoolean(table.getValueAt(row,2).toString()));

@@ -332,7 +332,7 @@ public class TelaReplicacaoDirecaoView extends JFrame {
                 int op = JOptionPane.showConfirmDialog(this, "Deseja realmente excluir o registro", "Ecluir", JOptionPane.YES_NO_OPTION);
                 if (op != JOptionPane.YES_OPTION) return;
 
-                int id = Integer.parseInt(txfId.getText());
+                long id = Long.parseLong(txfId.getText());
                 replicacaoDirecaoDAO.delete(id);
                 JOptionPane.showMessageDialog(this, "Direção Excluido com sucesso");
 

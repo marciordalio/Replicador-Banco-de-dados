@@ -193,7 +193,7 @@ public class TelaReplicacaoProcessoTabelaView extends JFrame {
                 }
 
                 try {
-                    tb_replicacao_processo_tabela.setId(Integer.parseInt(txfId.getText().trim()));
+                    tb_replicacao_processo_tabela.setId(Long.parseLong(txfId.getText().trim()));
                     dao.update(tb_replicacao_processo_tabela);
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -256,7 +256,7 @@ public class TelaReplicacaoProcessoTabelaView extends JFrame {
             }
 
             try {
-                dao.delete(Integer.parseInt(txfId.getText().trim()));
+                dao.delete(Long.parseLong(txfId.getText().trim()));
             } catch (SQLException e) {
                 e.printStackTrace();
                 JOptionPane.showMessageDialog(null, "Erro ao consultaar registro" + e.getMessage());

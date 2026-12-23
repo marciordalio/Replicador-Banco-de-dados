@@ -55,7 +55,7 @@ public class ReplicacaoDirecaoDAO {
         return list;
     }
 
-    public TB_REPLICACAO_DIRECAO selectById(int id) throws SQLException{
+    public TB_REPLICACAO_DIRECAO selectById(long id) throws SQLException{
         TB_REPLICACAO_DIRECAO tb = new TB_REPLICACAO_DIRECAO();
 
         pstSelectbyId.setLong(1, id);
@@ -90,7 +90,7 @@ public class ReplicacaoDirecaoDAO {
         pstUpdate.executeUpdate();
     }
 
-    public void delete(int id) throws SQLException {
+    public void delete(long id) throws SQLException {
         pstDelete.setLong(1, id);
         pstDelete.executeUpdate();
     }

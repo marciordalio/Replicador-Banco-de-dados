@@ -56,7 +56,7 @@ public class ReplicacaoProcesoDAO {
     }
 
 
-    public TB_REPLICACAO_PROCESSO selectById(int id) throws SQLException{
+    public TB_REPLICACAO_PROCESSO selectById(long id) throws SQLException{
         TB_REPLICACAO_PROCESSO tb = new TB_REPLICACAO_PROCESSO();
 
         pstSelectbyId.setLong(1, id);
@@ -82,14 +82,14 @@ public class ReplicacaoProcesoDAO {
         pstUpdate.executeUpdate();
     }
 
-    public void delete(int id) throws SQLException {
+    public void delete(long id) throws SQLException {
         pstDelete.setLong(1, id);
         pstDelete.executeUpdate();
     }
 
     public TB_REPLICACAO_PROCESSO map(ResultSet rs) throws SQLException {
         TB_REPLICACAO_PROCESSO tb = new TB_REPLICACAO_PROCESSO();
-        tb.setId(rs.getInt("ID"));
+        tb.setId(rs.getLong("ID"));
         tb.setProcesso(rs.getString("PROCESSO"));
         tb.setDescricao(rs.getString("DESCRICAO"));
         tb.setHabilitado(rs.getBoolean("HABILITADO"));

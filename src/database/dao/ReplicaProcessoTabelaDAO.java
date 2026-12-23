@@ -56,7 +56,7 @@ public class ReplicaProcessoTabelaDAO {
     }
 
 
-    public TB_REPLICACAO_PROCESSO_TABELA selectById(int id) throws SQLException{
+    public TB_REPLICACAO_PROCESSO_TABELA selectById(long id) throws SQLException{
         TB_REPLICACAO_PROCESSO_TABELA tb = new TB_REPLICACAO_PROCESSO_TABELA();
 
         pstSelectbyId.setLong(1, id);
@@ -84,7 +84,7 @@ public class ReplicaProcessoTabelaDAO {
     }
 
 
-    public void delete(int id) throws SQLException {
+    public void delete(long id) throws SQLException {
         pstDelete.setLong(1, id);
         pstDelete.executeUpdate();
     }
