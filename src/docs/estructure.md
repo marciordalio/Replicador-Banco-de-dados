@@ -5,7 +5,7 @@ Replicado
 --------> dao (Data Acess Object) - CRUD
 ----> view - telas do sistema
 ----> services - regra de negócio
-----> replicadorMain.java
+----> Main.java
 
 
 ![img.png](img.png)
